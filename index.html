@@ -983,6 +983,64 @@ html.intro-hold .hero .hshape *{animation:none!important}
 }
 @media(min-width:1000px){.sec.cis#s-convivium-cisla{padding-inline:calc(15vw - max(3.5vw,18px))}#s-convivium-cisla .cis-g{grid-template-columns:repeat(6,minmax(0,1fr));padding:0;column-gap:12px}#s-convivium-cisla .iss{--d:56px;gap:10px}#s-convivium-cisla .iss span{font-size:1.0625rem}#s-convivium-cisla .iss b{font-size:1.125rem}#s-convivium-cisla .t-b b{font-size:.75rem}}
 @media(min-width:1000px) and (max-width:1300px){#s-convivium-cisla .cis-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* podnavigace v mřížce v pravé části hlavičky */
+.pagehead .ph-r.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-flow:row dense;gap:1px;background:var(--rule);padding:0;min-height:420px;align-items:stretch;justify-content:stretch;overflow:visible}
+.ph-r.sg.sg8{grid-template-rows:none;grid-auto-rows:minmax(100px,1fr)}
+.sg a{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:14px 16px;background:var(--bg);color:var(--ink);text-decoration:none;overflow:hidden;min-width:0;transition:background .35s,color .35s}
+.sg a.tn{background:#F3E6CC}
+.sg .n{display:flex;align-items:center;gap:8px;font:500 .6875rem var(--mono);letter-spacing:.08em;color:var(--sec,var(--red))}
+.sg a[aria-current] .n::before{content:"";width:7px;height:7px;background:currentColor}
+.sg .t{margin-top:auto;font:700 clamp(1rem,1.35vw,1.25rem)/1.08 var(--sans);letter-spacing:-.02em;text-wrap:balance;padding-right:24px;overflow-wrap:anywhere}
+.sg .t.big{font:800 clamp(1.25rem,2vw,1.75rem)/.98 var(--grot);font-stretch:112%;letter-spacing:-.03em;text-transform:uppercase}
+.sg .ar{position:absolute;right:14px;bottom:14px;width:16px;height:16px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.sg a:hover,.sg a:focus-visible{background:var(--sec,var(--red));color:var(--bg);outline:none}
+.sg a:hover .n,.sg a:focus-visible .n{color:rgb(253 247 231/.8)}
+.sg a:hover .ar,.sg a:focus-visible .ar{transform:translate(3px,-3px)}
+.sg svg.cvi{width:56px;height:56px;margin:4px 0}
+.sg .sgs{font:400 .8125rem/1.35 var(--sans);opacity:.8}
+.sg .dot{display:inline-flex;align-items:center;gap:6px;font:500 .625rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.sg .dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:cfpp 1.8s ease-in-out infinite}
+.sg a:hover .dot{color:var(--bg)}
+@media(max-width:900px){.pagehead .ph-r.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(86px,auto);border-left:0;border-top:1px solid var(--rule);min-height:0}
+.ph-r.sg a{grid-column:auto!important;grid-row:auto!important}.ph-r.sg a:first-child{grid-column:1/-1!important}.sg .t.big{font-size:1.375rem}}
+/* podcast – užší mřížka podnavigace */
+.pagehead.ph-podcast .wrap{grid-template-columns:minmax(0,1fr) clamp(220px,20vw,300px)}
+.pagehead.ph-podcast .ph-r.sg{display:grid;grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(0,1fr))}
+.pagehead.ph-podcast .ph-r.sg a{grid-column:1!important}
+.pagehead.ph-podcast .ph-r.sg a:first-child{grid-row:span 3!important}.pagehead.ph-podcast .ph-r.sg a:nth-child(2){grid-row:span 1!important}
+.pagehead.ph-podcast .ph-l{max-width:none}
+@media(max-width:900px){.pagehead.ph-podcast .wrap{grid-template-columns:1fr}.pagehead.ph-podcast .ph-r.sg{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.pagehead.ph-podcast .ph-r.sg a{grid-column:auto!important;grid-row:auto!important}}
+@media(max-width:900px){.pagehead.ph-podcast .ph-r.sg a:first-child,.pagehead.ph-podcast .ph-r.sg a:nth-child(2){grid-row:auto!important;grid-column:auto!important}}
+/* plovoucí podnavigace */
+.fsn{position:fixed;right:clamp(12px,2vw,28px);top:50%;z-index:80;transform:translate(calc(100% + 40px),-50%);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.16,1,.3,1),opacity .4s}
+.fsn.has.show{transform:translate(0,-50%);opacity:1;pointer-events:auto}
+html.pd-lock .fsn,html.lb-lock .fsn{opacity:0!important;pointer-events:none!important}
+.fsn-b{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;width:58px;padding:12px 0 10px;background:var(--bg);border:1px solid var(--ink);color:var(--ink);cursor:pointer;box-shadow:0 10px 30px -18px rgb(27 34 36/.5);transition:background .25s,color .25s}
+.fsn-i{display:grid;grid-template-columns:repeat(2,9px);gap:3px}
+.fsn-i i{width:9px;height:9px;background:var(--fc);transition:transform .45s cubic-bezier(.16,1,.3,1),border-radius .45s}
+.fsn-i i:first-child{grid-column:span 1}
+.fsn-l{font:500 .5625rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.fsn-b:hover,.fsn.open .fsn-b{background:var(--fc);color:var(--bg);border-color:var(--fc)}
+.fsn-b:hover .fsn-i i,.fsn.open .fsn-i i{background:var(--bg)}
+.fsn.open .fsn-i i:nth-child(1){transform:translate(6px,6px) rotate(45deg)}.fsn.open .fsn-i i:nth-child(4){transform:translate(-6px,-6px) rotate(45deg)}
+.fsn.open .fsn-i i:nth-child(2){transform:translate(-6px,6px) rotate(45deg)}.fsn.open .fsn-i i:nth-child(3){transform:translate(6px,-6px) rotate(45deg)}
+.fsn-b:focus-visible{outline:2px solid var(--fc);outline-offset:3px}
+.fsn-p{position:absolute;right:calc(100% + 10px);top:50%;width:min(340px,calc(100vw - 110px));max-height:min(80vh,560px);overflow:auto;background:var(--bg);border:1px solid var(--ink);box-shadow:0 30px 60px -30px rgb(27 34 36/.55);transform:translateY(-50%);clip-path:inset(0 0 0 100%);visibility:hidden;transition:clip-path .4s cubic-bezier(.4,0,.2,1),visibility 0s .4s}
+.fsn.open .fsn-p{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .9s cubic-bezier(.22,1,.36,1),visibility 0s}
+.fsn-h{margin:0;padding:14px 18px 12px;border-bottom:1px solid var(--rule);font:800 1.125rem/1 var(--grot);font-stretch:112%;letter-spacing:-.02em;text-transform:uppercase;color:var(--fc)}
+.fsn-g{display:grid}
+.fsn-g a{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:baseline;gap:8px;padding:12px 18px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;font:700 1rem/1.2 var(--sans);letter-spacing:-.01em;opacity:0;transform:translateX(14px);transition:background .25s,color .25s,opacity .2s,transform .2s}
+.fsn-g a:last-child{border-bottom:0}
+.fsn-g a span{font:500 .6875rem var(--mono);letter-spacing:.06em;color:var(--fc)}
+.fsn.open .fsn-g a{opacity:1;transform:none;transition:background .25s,color .25s,opacity .5s ease-out calc(.15s + var(--k)*.06s),transform .7s cubic-bezier(.22,1,.36,1) calc(.15s + var(--k)*.06s)}
+.fsn-g a:hover,.fsn-g a:focus-visible{background:var(--fc);color:var(--bg);outline:none}.fsn-g a:hover span,.fsn-g a:focus-visible span{color:rgb(253 247 231/.8)}
+.fsn-g a.cur{box-shadow:inset 4px 0 0 var(--fc)}
+@media(max-width:700px){.fsn{top:auto;bottom:16px;right:16px;transform:translateY(calc(100% + 40px))}.fsn.has.show{transform:none}
+.fsn-b{flex-direction:row;width:auto;padding:12px 14px;gap:10px}
+.fsn-p{right:0;top:auto;bottom:calc(100% + 10px);transform:none;width:min(320px,calc(100vw - 32px));clip-path:inset(100% 0 0 0)}}
+.fsn.open .fsn-i i:nth-child(1){transform:translate(6px,6px) rotate(45deg) scale(2.1,.28)}.fsn.open .fsn-i i:nth-child(4){transform:translate(-6px,-6px) rotate(45deg) scale(2.1,.28)}
+.fsn.open .fsn-i i:nth-child(2){transform:translate(-6px,6px) rotate(-45deg) scale(2.1,.28)}.fsn.open .fsn-i i:nth-child(3){transform:translate(6px,-6px) rotate(-45deg) scale(2.1,.28)}
+.fsn-b{width:52px;height:52px;padding:0;justify-content:center}@media(max-width:700px){.fsn-b{width:52px;padding:0}}
 </style>
 </head>
 <body><script>(function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;function mk(){if(document.getElementById('intro'))return;document.documentElement.classList.add('intro-on');
@@ -1090,7 +1148,7 @@ const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 let curSec='';
 const crumbs=items=>`<nav class="crumbs" aria-label="${tr('Drobečková navigace','Breadcrumb')}"><ol>${items.map(([h,t],i)=>`<li>${i<items.length-1?`<a href="#${h}">${t}</a>`:`<span aria-current="page">${t}</span>`}</li>`).join('')}</ol></nav>`;
 const pageCrumbs=title=>{const m=MENU.find(x=>x.k===curPage);const it=[['',tr('Úvod','Home')]];if(m){const sub=m.sub&&m.sub.find(x=>x[0]===curSec);it.push([m.k,T(m.t)]);if(sub)it.push([m.k+'-'+sub[0],T(sub[1])])}else it.push(['',title]);return crumbs(it)};
-const head=(title,lead,toc)=>{const i=MENU.findIndex(x=>x.k===curPage),a=ART[curPage];return `<section class="pagehead ph-${curPage}"><div class="wrap"><div class="ph-l">${pageCrumbs(title)}${i>=0?`<p class="cnt">${tr('Sekce','Section')} ${String(i+1).padStart(2,'0')} / ${String(MENU.length).padStart(2,'0')}</p>`:''}<h1>${title}</h1>${curPage==='podcast'?`<img class="ph-hosts" src="${HOSTS}" alt="Ivan Foletti a Petr Vizina">`:''}${lead?`<p class="lead">${lead}</p>`:''}${toc?`<ul class="toc" aria-label="${tr('Oddíly stránky','On this page')}">${toc.map(([h,t])=>`<li><a href="#${h}"${h===curPage+'-'+curSec?' aria-current="true"':''}>${t}</a></li>`).join('')}</ul>`:''}</div><div class="ph-r" aria-hidden="true">${curPage==="publikace"?SHAPE:(MEDAL[MEDALMAP[curPage]]||orn())}</div></div></section>`};
+const head=(title,lead,toc)=>{const i=MENU.findIndex(x=>x.k===curPage),a=ART[curPage];return `<section class="pagehead ph-${curPage}"><div class="wrap"><div class="ph-l">${pageCrumbs(title)}${i>=0?`<p class="cnt">${tr('Sekce','Section')} ${String(i+1).padStart(2,'0')} / ${String(MENU.length).padStart(2,'0')}</p>`:''}<h1>${title}</h1>${curPage==='podcast'?`<img class="ph-hosts" src="${HOSTS}" alt="Ivan Foletti a Petr Vizina">`:''}${lead?`<p class="lead">${lead}</p>`:''}${false?`<ul class="toc" aria-label="${tr('Oddíly stránky','On this page')}">${toc.map(([h,t])=>`<li><a href="#${h}"${h===curPage+'-'+curSec?' aria-current="true"':''}>${t}</a></li>`).join('')}</ul>`:''}</div>${toc&&toc.length?`<nav class="ph-r sg sg${Math.min(toc.length,8)}" aria-label="${tr('Oddíly stránky','On this page')}">${sgrid(toc)}</nav>`:`<div class="ph-r" aria-hidden="true">${curPage==="publikace"?SHAPE:(MEDAL[MEDALMAP[curPage]]||orn())}</div>`}</div></section>`};
 const MON={cs:['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
 const VREC={'scjx-2026-1':0,'scjx-2026-2':1,'scjx-2026-3':2,'scjx-2026-4':3};
 const rec=(e,big)=>{const i=VREC[e.id];if(i==null)return '';return `<a class="rec${big?' big':''}" href="https://www.youtube.com/watch?v=${VYT[i]}" target="_blank" rel="noopener" aria-label="${tr('Záznam přednášky','Lecture recording')}: ${T(e.t).replace(/<[^>]+>/g,'')} (YouTube)"><span class="rec-ph" aria-hidden="true"><img src="${VIDS[i]}" alt=""><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="rec-t">${tr('Záznam','Recording')}<b>YouTube ↗</b></span></a>`};
@@ -1126,6 +1184,10 @@ ${rest.length?`<div class="rows">${rest.map(e=>row(e)).join('')}</div>`:`<p clas
 <div class="box b-red"><p class="kick">${tr('Spolek přátel','Friends of CENT:RE')}</p><h3>${tr('Staňte se členem','Become a member')}</h3><p>${tr('Členství platí do konce kalendářního roku a zahrnuje dvě publikace.','Membership runs to the end of the calendar year and includes two publications.')}</p><a class="btn" href="#clenstvi-prihlaska">${tr('Stát se členem','Join')} ${ic('arr')}</a></div>
 </div></div></section>`};
 
+const SGP={1:[[3,4]],2:[[2,4],[1,4]],3:[[2,2],[1,4],[2,2]],4:[[2,2],[1,2],[1,2],[2,2]],5:[[2,2],[1,2],[1,2],[1,2],[1,2]],6:[[2,1],[1,2],[1,1],[1,1],[2,2],[1,2]],7:[[2,1],[1,2],[1,1],[1,1],[3,1],[2,1],[1,1]]};
+const SGX={'convivium-cisla':()=>`<svg class="cvi" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="#C90000"/><use href="#cvp"/></svg><span class="sgs">${ISSUES.length} ${tr('čísel','issues')} · 2016–2025</span>`,'convivium-cfp':()=>`<span class="dot">${tr('Otevřeno','Open')}</span>`};
+const sgrid=toc=>{const P=SGP[toc.length];const ar='<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+return toc.map(([h,t],i)=>{const sp=P?P[i]:[1,1];return `<a href="#${h}" style="grid-column:span ${sp[0]};grid-row:span ${sp[1]}"${h===curPage+'-'+curSec?' aria-current="true"':''}${i===1&&P?' class="tn"':''}><span class="n">${String(i+1).padStart(2,'0')}</span>${SGX[h]?SGX[h]():''}<span class="t${i===0?' big':''}">${t}</span>${ar}</a>`}).join('')};
 P['o-nas']=()=>head(tr('O nás','About us'),'',[['o-nas-centrum',tr('Centrum','The Centre')],['o-nas-lide',tr('Lidé','People')],['o-nas-kontakt',tr('Kontakt','Contact')]])+`<div class="wrap">`+
 sec('o-nas','centrum',tr('Centrum','The Centre'),`<p class="big">${tr('CENT:RE – Centrum pro vizuální studia a komunikaci vědy působí na Filozofické fakultě Univerzity Hradec Králové.','CENT:RE – Centre for Visual Studies and Science Communication is part of the Faculty of Arts, University of Hradec Králové.')}</p>
 <div class="facts"><div><p class="kick">${tr('Pracoviště','Institution')}</p><p>${tr('Filozofická fakulta UHK','Faculty of Arts, UHK')}</p></div><div><p class="kick">${tr('Zkoumáme','We study')}</p><p>${tr('Obrazy a materiální kulturu předmoderní doby','Images and material culture of the premodern world')}</p></div><div><p class="kick">${tr('Pro veřejnost','For the public')}</p><p>${tr('Přednášky, podcast, filmy, publikace','Lectures, podcast, films, books')}</p></div></div>
@@ -1540,6 +1602,29 @@ document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.met
 yv.addEventListener('click',e=>{if(e.target.closest('.yv-yt'))return;if(e.target.closest('.yv-x')||e.target.classList.contains('yv-bg')||e.target===yv){e.preventDefault();closeYV()}});
 window.addEventListener('keydown',e=>{if(!yvOpen())return;if(e.key==='Escape'){e.stopImmediatePropagation();e.preventDefault();closeYV()}else if(e.key==='Tab'){const f=[...yv.querySelectorAll('a,button')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}},true);
 addEventListener('resize',()=>{if(yvOpen())yvPlace()});
+
+/* plovoucí podnavigace: po odscrolování hlavičky se schová pod ikonu vpravo */
+const fsn=document.createElement('div');fsn.className='fsn';
+fsn.innerHTML=`<button class="fsn-b" type="button" aria-expanded="false" aria-controls="fsnp" aria-label="${tr('Oddíly stránky','Page sections')}"><span class="fsn-i" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button><nav class="fsn-p" id="fsnp" aria-label="${tr('Oddíly stránky','On this page')}"><p class="fsn-h"></p><div class="fsn-g"></div></nav>`;
+document.body.appendChild(fsn);
+let fsnIO=null,fsnSecs=[];
+const fsnClose=()=>{fsn.classList.remove('open');fsn.querySelector('.fsn-b').setAttribute('aria-expanded','false')};
+const fsnSpy=()=>{if(!fsnSecs.length)return;const y=innerHeight*.35;let cur=fsnSecs[0];for(const s of fsnSecs){const el=document.getElementById(s.sid);if(el&&el.getBoundingClientRect().top<=y)cur=s}
+fsn.querySelectorAll('.fsn-g a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+cur.h))};
+const fsnSync=()=>{const sg=document.querySelector('#app .pagehead .ph-r.sg');if(fsnIO){fsnIO.disconnect();fsnIO=null}fsnClose();
+if(!sg){fsn.classList.remove('show','has');fsnSecs=[];return}
+const ph=sg.closest('.pagehead');fsn.style.setProperty('--fc',getComputedStyle(ph).getPropertyValue('--sec').trim()||'var(--red)');
+fsn.querySelector('.fsn-h').textContent=(ph.querySelector('h1')||{}).textContent||'';
+const links=[...sg.querySelectorAll('a')];fsnSecs=links.map(a=>{const h=a.getAttribute('href').slice(1);return{h,sid:'s-'+h}});
+fsn.querySelector('.fsn-g').innerHTML=links.map((a,i)=>`<a href="${a.getAttribute('href')}" style="--k:${i}"><span>${String(i+1).padStart(2,'0')}</span>${a.querySelector('.t').textContent}</a>`).join('');
+fsn.classList.add('has');fsnIO=new IntersectionObserver(([e])=>{fsn.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0);if(e.isIntersecting)fsnClose()},{threshold:0});fsnIO.observe(sg);fsnSpy()};
+new MutationObserver(()=>{clearTimeout(fsn._t);fsn._t=setTimeout(fsnSync,30)}).observe(document.getElementById('app'),{childList:true});
+addEventListener('scroll',()=>{if(fsn.classList.contains('show'))fsnSpy()},{passive:true});
+fsn.querySelector('.fsn-b').addEventListener('click',e=>{e.stopPropagation();const o=!fsn.classList.contains('open');fsn.classList.toggle('open',o);e.currentTarget.setAttribute('aria-expanded',String(o));if(o)fsnSpy()});
+fsn.querySelector('.fsn-g').addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(fsnClose,120)});
+document.addEventListener('click',e=>{if(fsn.classList.contains('open')&&!e.target.closest('.fsn'))fsnClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&fsn.classList.contains('open')){fsnClose();fsn.querySelector('.fsn-b').focus()}});
+setTimeout(fsnSync,50);
 
 const reveal=()=>{if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));return}window.__io=window.__io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');window.__io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('.rv:not(.in)').forEach(e=>window.__io.observe(e))};
 /* ---------- router ---------- */
