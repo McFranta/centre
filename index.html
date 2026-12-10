@@ -1173,6 +1173,16 @@ a.cf-r:hover .cf-ar{background:var(--bg);color:var(--blue)}
 .fm-b>span:last-child{font-size:.8125rem;line-height:1.35;opacity:.85}
 @media(max-width:1200px){.fm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.fm{grid-template-columns:1fr}.kx-c{grid-template-columns:96px minmax(0,1fr)}.kx-c img{width:96px;height:70px}}
+/* karta podcastu – modrá + růžová podle manuálu */
+.box.b-pod3{background:#15387D;--pk:#E6007D}
+.box.b-pod3:hover{background:#15387D}
+.box.b-pod3::before{background:var(--pk)}
+.b-pod3 .kick{color:var(--pk)}
+.b-pod3 h3{color:var(--pk)}
+.b-pod3 .bp-ep span{color:var(--pk)}
+.b-pod3 .bp-ph{background:#15387D}
+.b-pod3 .bp-btn{background:var(--pk);border-color:var(--pk);color:#fff}
+.b-pod3 .bp-btn:hover{background:var(--bg);border-color:var(--bg);color:#15387D}
 </style>
 </head>
 <body><script>(function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;function mk(){if(document.getElementById('intro'))return;document.documentElement.classList.add('intro-on');
@@ -1280,7 +1290,7 @@ const ic=n=>`<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 let curSec='';
 const crumbs=items=>`<nav class="crumbs" aria-label="${tr('Drobečková navigace','Breadcrumb')}"><ol>${items.map(([h,t],i)=>`<li>${i<items.length-1?`<a href="#${h}">${t}</a>`:`<span aria-current="page">${t}</span>`}</li>`).join('')}</ol></nav>`;
 const pageCrumbs=title=>{const m=MENU.find(x=>x.k===curPage);const it=[['',tr('Úvod','Home')]];if(m){const sub=m.sub&&m.sub.find(x=>x[0]===curSec);it.push([m.k,T(m.t)]);if(sub)it.push([m.k+'-'+sub[0],T(sub[1])])}else it.push(['',title]);return crumbs(it)};
-const head=(title,lead,toc)=>{const i=MENU.findIndex(x=>x.k===curPage),a=ART[curPage];return `<section class="pagehead ph-${curPage}"><div class="wrap"><div class="ph-l">${pageCrumbs(title)}${i>=0?`<p class="cnt">${tr('Sekce','Section')} ${String(i+1).padStart(2,'0')} / ${String(MENU.length).padStart(2,'0')}</p>`:''}<h1>${title}</h1>${curPage==='podcast'?`<img class="ph-hosts" src="${HOSTS}" alt="Ivan Foletti a Petr Vizina">`:''}${lead?`<p class="lead">${lead}</p>`:''}${false?`<ul class="toc" aria-label="${tr('Oddíly stránky','On this page')}">${toc.map(([h,t])=>`<li><a href="#${h}"${h===curPage+'-'+curSec?' aria-current="true"':''}>${t}</a></li>`).join('')}</ul>`:''}</div>${toc&&toc.length?`<nav class="ph-r sg sg${Math.min(toc.length,8)}" aria-label="${tr('Oddíly stránky','On this page')}">${sgrid(toc)}</nav>`:`<div class="ph-r" aria-hidden="true">${curPage==="publikace"?SHAPE:(MEDAL[MEDALMAP[curPage]]||orn())}</div>`}</div></section>`};
+const head=(title,lead,toc)=>{const i=MENU.findIndex(x=>x.k===curPage),a=ART[curPage];return `<section class="pagehead ph-${curPage}"><div class="wrap"><div class="ph-l"><h1>${title}</h1>${curPage==='podcast'?`<img class="ph-hosts" src="${HOSTS}" alt="Ivan Foletti a Petr Vizina">`:''}${lead?`<p class="lead">${lead}</p>`:''}${false?`<ul class="toc" aria-label="${tr('Oddíly stránky','On this page')}">${toc.map(([h,t])=>`<li><a href="#${h}"${h===curPage+'-'+curSec?' aria-current="true"':''}>${t}</a></li>`).join('')}</ul>`:''}</div>${toc&&toc.length?`<nav class="ph-r sg sg${Math.min(toc.length,8)}" aria-label="${tr('Oddíly stránky','On this page')}">${sgrid(toc)}</nav>`:`<div class="ph-r" aria-hidden="true">${curPage==="publikace"?SHAPE:(MEDAL[MEDALMAP[curPage]]||orn())}</div>`}</div></section>`};
 const MON={cs:['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
 const VREC={'scjx-2026-1':0,'scjx-2026-2':1,'scjx-2026-3':2,'scjx-2026-4':3};
 const rec=(e,big)=>{const i=VREC[e.id];if(i==null)return '';return `<a class="rec${big?' big':''}" href="https://www.youtube.com/watch?v=${VYT[i]}" target="_blank" rel="noopener" aria-label="${tr('Záznam přednášky','Lecture recording')}: ${T(e.t).replace(/<[^>]+>/g,'')} (YouTube)"><span class="rec-ph" aria-hidden="true"><img src="${VIDS[i]}" alt=""><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span><span class="rec-t">${tr('Záznam','Recording')}<b>YouTube ↗</b></span></a>`};
