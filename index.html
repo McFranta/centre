@@ -1214,6 +1214,11 @@ a.cf-r:hover .cf-ar{background:var(--bg);color:var(--blue)}
 .spb-a{display:flex;flex-direction:column;gap:18px}.spb-a .spb-b{justify-content:center;align-self:stretch}
 .spb-t>p:not(.kick){margin-bottom:0}
 @media(max-width:700px){.spb-a{max-width:320px}}
+/* kategorie členství: název zalamovat, cena mono */
+.cat{align-items:center}
+.cat>span:not(:last-child){min-width:0;white-space:normal;font:inherit}
+.cat>span:not(:last-child) b{font:700 1rem/1.25 var(--sans)}
+.cat>span:last-child{flex:none;font:500 .875rem var(--mono);white-space:nowrap}
 </style>
 </head>
 <body><script>(function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;function mk(){if(document.getElementById('intro'))return;document.documentElement.classList.add('intro-on');
